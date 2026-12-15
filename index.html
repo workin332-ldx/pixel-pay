@@ -140,6 +140,85 @@
       .art-bottom { gap: 7px; }
       .mini-stat { padding: 9px; }
     }
+    /* PIXEL PAY REVIEWS */
+
+.reviews-section {
+  padding: 80px 0;
+}
+
+.reviews-section .section-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.review-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 24px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.review-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+}
+
+.review-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.review-author {
+  font-weight: 700;
+  color: #fff;
+}
+
+.review-stars {
+  color: #f5bd4f;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+.review-text {
+  color: #b8c0d0;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.reviews-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: #929bad;
+  padding: 30px;
+  border: 1px dashed var(--border);
+  border-radius: 16px;
+}
+
+@media (max-width: 850px) {
+  .reviews-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .reviews-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .reviews-section {
+    padding: 55px 0;
+  }
+}
   </style>
 </head>
 <body>
@@ -149,6 +228,7 @@
     </a>
     <a class="nav-link" href="#how">Как это работает</a>
     <a class="nav-link" href="#faq">Вопросы</a>
+    <a class="nav-link" href="#reviews">Отзывы</a>
     <span class="pill">Пополнение Steam</span>
   </header>
 
@@ -237,7 +317,17 @@
         </div>
       </div>
     </section>
+<section class="reviews-section" id="reviews">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">ОТЗЫВЫ</span>
+      <h2>Мнение наших пользователей</h2>
+      <p>Мы ценим доверие каждого клиента PIXEL PAY.</p>
+    </div>
 
+    <div class="reviews-grid" id="reviewsGrid"></div>
+  </div>
+</section>
     <section id="faq">
       <div class="container">
         <div class="section-head"><div class="eyebrow">FAQ</div><h2>Частые вопросы</h2></div>
@@ -347,6 +437,44 @@ if (!response.ok || !result.success) {
 
     document.getElementById('year').textContent = new Date().getFullYear();
     updateTotal();
+    const REVIEWS = [];
+
+const reviewsGrid = document.getElementById("reviewsGrid");
+
+if (reviewsGrid) {
+  if (REVIEWS.length === 0) {
+    const emptyMessage = document.createElement("div");
+    emptyMessage.className = "reviews-empty";
+    emptyMessage.textContent = "Пока нет отзывов.";
+    reviewsGrid.appendChild(emptyMessage);
+  } else {
+    REVIEWS.forEach(review => {
+      const card = document.createElement("article");
+      card.className = "review-card";
+
+      const top = document.createElement("div");
+      top.className = "review-top";
+
+      const author = document.createElement("span");
+      author.className = "review-author";
+      author.textContent = review.name;
+
+      const stars = document.createElement("span");
+      stars.className = "review-stars";
+
+      const rating = Math.max(1, Math.min(5, Number(review.rating) || 1));
+      stars.textContent = "★".repeat(rating) + "☆".repeat(5 - rating);
+
+      const text = document.createElement("p");
+      text.className = "review-text";
+      text.textContent = review.text;
+
+      top.append(author, stars);
+      card.append(top, text);
+      reviewsGrid.appendChild(card);
+    });
+  }
+}
   </script>
 </body>
 </html>

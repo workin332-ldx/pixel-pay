@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -140,85 +141,141 @@
       .art-bottom { gap: 7px; }
       .mini-stat { padding: 9px; }
     }
-    /* PIXEL PAY REVIEWS */
 
-.reviews-section {
-  padding: 80px 0;
-}
-
-.reviews-section .section-header {
-  text-align: center;
-  margin-bottom: 40px;
-}
-
-.reviews-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-}
-
-.review-card {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  padding: 24px;
-  transition: transform 0.2s ease, border-color 0.2s ease;
-}
-
-.review-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--accent);
-}
-
-.review-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 16px;
-}
-
-.review-author {
-  font-weight: 700;
-  color: #fff;
-}
-
-.review-stars {
-  color: #f5bd4f;
-  letter-spacing: 2px;
-  white-space: nowrap;
-}
-
-.review-text {
-  color: #b8c0d0;
-  line-height: 1.6;
-  font-size: 14px;
-}
-
-.reviews-empty {
-  grid-column: 1 / -1;
-  text-align: center;
-  color: #929bad;
-  padding: 30px;
-  border: 1px dashed var(--border);
-  border-radius: 16px;
-}
-
-@media (max-width: 850px) {
-  .reviews-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 560px) {
-  .reviews-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .reviews-section {
-    padding: 55px 0;
-  }
-}
+    /* PIXEL PAY — REVIEWS */
+    .reviews-section {
+      padding: 80px 0;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(24,119,255,.10), transparent 55%),
+        var(--bg);
+    }
+    .reviews-heading {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 38px;
+    }
+    .reviews-tag {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .reviews-heading h2 {
+      margin: 0 0 12px;
+      font-size: clamp(27px, 4vw, 38px);
+      letter-spacing: -.04em;
+    }
+    .reviews-heading p { margin: 0; color: var(--muted); }
+    .reviews-layout {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 22px;
+      align-items: start;
+    }
+    .review-form-card,
+    .review-list-card {
+      background: linear-gradient(145deg, rgba(17,30,53,.96), rgba(11,19,35,.96));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 25px;
+      box-shadow: 0 18px 55px rgba(0,0,0,.18);
+    }
+    .review-form-card h3,
+    .review-list-card h3 { margin: 0 0 7px; font-size: 19px; }
+    .review-card-subtitle { color: var(--muted); font-size: 13px; margin: 0 0 22px; }
+    .review-form label {
+      display: block;
+      color: #dceaff;
+      font-size: 13px;
+      font-weight: 650;
+      margin: 15px 0 8px;
+    }
+    .review-form input,
+    .review-form select,
+    .review-form textarea {
+      display: block;
+      width: 100%;
+      color: var(--text);
+      background: rgba(4,10,22,.72);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+      outline: none;
+      font: inherit;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .review-form textarea { min-height: 115px; resize: vertical; }
+    .review-form input:focus,
+    .review-form select:focus,
+    .review-form textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(57,186,255,.10);
+    }
+    .review-form select option { background: #0e1628; }
+    .review-submit {
+      width: 100%;
+      margin-top: 18px;
+      border: 0;
+      border-radius: 12px;
+      padding: 14px 18px;
+      color: #04101e;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      font-weight: 850;
+      cursor: pointer;
+      transition: transform .2s, filter .2s;
+    }
+    .review-submit:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .review-submit:disabled { opacity: .6; cursor: wait; transform: none; }
+    .review-message {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 11px;
+      background: rgba(57,186,255,.08);
+      border: 1px solid var(--border);
+      color: #ccecff;
+      font-size: 13px;
+    }
+    .review-counter { color: var(--muted); font-size: 12px; margin-bottom: 17px; }
+    .review-list { display: grid; gap: 13px; }
+    .review-item {
+      padding: 18px;
+      border: 1px solid rgba(115,174,255,.13);
+      border-radius: 15px;
+      background: rgba(4,10,22,.38);
+    }
+    .review-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .review-item-name { font-weight: 800; color: var(--text); }
+    .review-item-stars { color: #ffc65c; letter-spacing: 2px; white-space: nowrap; }
+    .review-item-text {
+      color: #bdcbe0;
+      font-size: 14px;
+      line-height: 1.65;
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+    .reviews-empty {
+      padding: 35px 18px;
+      text-align: center;
+      border: 1px dashed rgba(115,174,255,.2);
+      border-radius: 15px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    @media (max-width: 800px) {
+      .reviews-layout { grid-template-columns: 1fr; }
+      .reviews-section { padding: 60px 0; }
+      .review-form-card, .review-list-card { padding: 20px; }
+    }
   </style>
 </head>
 <body>
@@ -290,7 +347,7 @@
               </div>
               <button class="btn btn-primary full" type="submit">Сформировать заявку ↗</button>
               <div id="formMessage" class="toast" role="status"></div>
-              <p class="notice">Демо-версия: кнопка пока не принимает оплату и не отправляет заказ автоматически. Перед запуском добавь свой Telegram-контакт и согласуй способы приёма платежей.</p>
+              <p class="notice">Заявка отправляется в Telegram для дальнейшей обработки. Оплата на сайте пока не подключена.</p>
             </form>
           </div>
           <aside class="card" id="how">
@@ -317,17 +374,57 @@
         </div>
       </div>
     </section>
-<section class="reviews-section" id="reviews">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-tag">ОТЗЫВЫ</span>
-      <h2>Мнение наших пользователей</h2>
-      <p>Мы ценим доверие каждого клиента PIXEL PAY.</p>
-    </div>
 
-    <div class="reviews-grid" id="reviewsGrid"></div>
-  </div>
-</section>
+    <section class="reviews-section" id="reviews">
+      <div class="container">
+        <div class="reviews-heading">
+          <span class="reviews-tag">PIXEL PAY COMMUNITY</span>
+          <h2>Отзывы пользователей</h2>
+          <p>Твоё мнение помогает нам становиться лучше.</p>
+        </div>
+
+        <div class="reviews-layout">
+          <div class="review-form-card">
+            <h3>Оставить отзыв</h3>
+            <p class="review-card-subtitle">Поделись впечатлением о работе PIXEL PAY.</p>
+
+            <form class="review-form" id="reviewForm">
+              <label for="reviewName">Твоё имя</label>
+              <input id="reviewName" name="name" type="text" minlength="2" maxlength="30"
+                placeholder="Например, Алексей" autocomplete="name" required>
+
+              <label for="reviewRating">Оценка</label>
+              <select id="reviewRating" name="rating" required>
+                <option value="5">★★★★★ — Отлично</option>
+                <option value="4">★★★★☆ — Хорошо</option>
+                <option value="3">★★★☆☆ — Нормально</option>
+                <option value="2">★★☆☆☆ — Плохо</option>
+                <option value="1">★☆☆☆☆ — Очень плохо</option>
+              </select>
+
+              <label for="reviewText">Твой отзыв</label>
+              <textarea id="reviewText" name="text" minlength="5" maxlength="500"
+                placeholder="Расскажи о своём опыте..." required></textarea>
+
+              <button class="review-submit" id="reviewSubmit" type="submit">
+                Отправить отзыв ↗
+              </button>
+              <div class="review-message" id="reviewMessage" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+
+          <div class="review-list-card">
+            <h3>Что говорят пользователи</h3>
+            <p class="review-card-subtitle">Здесь отображаются отзывы, прошедшие проверку.</p>
+            <div class="review-counter" id="reviewsCounter">Загружаем отзывы...</div>
+            <div class="review-list" id="reviewsList">
+              <div class="reviews-empty">Загружаем отзывы...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="faq">
       <div class="container">
         <div class="section-head"><div class="eyebrow">FAQ</div><h2>Частые вопросы</h2></div>
@@ -335,7 +432,7 @@
           <details><summary>Что указывать — имя профиля или логин?</summary><p>Укажи логин Steam. Не запрашивай и не сообщай никому пароль или код Steam Guard.</p></details>
           <details><summary>Когда выполняется заказ?</summary><p>После подтверждения поступления оплаты и проверки данных заказа.</p></details>
           <details><summary>Как рассчитывается комиссия?</summary><p>К сумме пополнения добавляется 5%. Например, 1 000 ₽ + 50 ₽ = 1 050 ₽.</p></details>
-          <details><summary>Можно ли оплатить прямо на сайте?</summary><p>Пока нет: это стартовый макет. Онлайн-оплату нужно отдельно подключить через подходящего платёжного провайдера.</p></details>
+          <details><summary>Можно ли оплатить прямо на сайте?</summary><p>Пока нет: онлайн-оплату нужно отдельно подключить через подходящего платёжного провайдера.</p></details>
         </div>
       </div>
     </section>
@@ -367,114 +464,193 @@
       feeTotal.textContent = rub(fee);
       grandTotal.textContent = rub(amount + fee);
     }
+
     amountInput.addEventListener('input', updateTotal);
+
     document.querySelectorAll('[data-amount]').forEach(button => {
       button.addEventListener('click', () => {
         amountInput.value = button.dataset.amount;
         updateTotal();
       });
     });
-    
-document.getElementById('orderForm').addEventListener('submit', async event => {
-  event.preventDefault();
-const form = event.currentTarget;
-  const login = document.getElementById('steamLogin').value.trim();
-  const amount = Number(amountInput.value);
 
-  if (!/^[a-zA-Z0-9_-]{2,64}$/.test(login) ||
-      !Number.isFinite(amount) || amount < 100 || amount > 100000) {
-    formMessage.style.display = 'block';
-    formMessage.textContent = 'Проверь логин Steam и сумму (от 100 до 100 000 ₽).';
-    return;
-  }
+    document.getElementById('orderForm').addEventListener('submit', async event => {
+      event.preventDefault();
 
-  const button = event.currentTarget.querySelector('button[type="submit"]');
-  button.disabled = true;
-  button.textContent = 'Отправляем заявку...';
-  formMessage.style.display = 'block';
-  formMessage.textContent = 'Отправляем заявку. Подожди немного...';
+      const login = document.getElementById('steamLogin').value.trim();
+      const amount = Number(amountInput.value);
 
-  try {
-    const response = await fetch(
-      'https://pixel-pay-orders.workin332.workers.dev/notify',
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ steamLogin: login, amount })
+      if (!/^[a-zA-Z0-9_-]{2,64}$/.test(login) ||
+          !Number.isFinite(amount) || amount < 100 || amount > 100000) {
+        formMessage.style.display = 'block';
+        formMessage.textContent = 'Проверь логин Steam и сумму (от 100 до 100 000 ₽).';
+        return;
       }
-    );
 
-    const responseText = await response.text();
-let result = {};
+      const button = event.currentTarget.querySelector('button[type="submit"]');
+      button.disabled = true;
+      button.textContent = 'Отправляем заявку...';
+      formMessage.style.display = 'block';
+      formMessage.textContent = 'Отправляем заявку. Подожди немного...';
 
-try {
-  result = JSON.parse(responseText);
-} catch {
-  throw new Error('Сервер вернул некорректный ответ');
-}
+      try {
+        const response = await fetch(
+          'https://pixel-pay-orders.workin332.workers.dev/notify',
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ steamLogin: login, amount })
+          }
+        );
 
-if (!response.ok || !result.success) {
-  throw new Error(result.error || 'Не удалось отправить заявку');
-}
+        const responseText = await response.text();
+        let result = {};
 
-    
+        try {
+          result = JSON.parse(responseText);
+        } catch {
+          throw new Error('Сервер вернул некорректный ответ');
+        }
 
-    formMessage.textContent =
-      `Заявка ${result.orderId} отправлена! Ожидай подтверждения в Telegram.`;
-    form.reset();
-    amountInput.value = 1000;
-    updateTotal();
+        if (!response.ok || !result.success) {
+          throw new Error(result.error || 'Не удалось отправить заявку');
+        }
 
-  } catch (error) {
-    formMessage.textContent =
-      'Не удалось отправить заявку. Попробуй позже или свяжись с поддержкой.';
-    console.error(error);
-  } finally {
-    button.disabled = false;
-    button.textContent = 'Сформировать заявку ↗';
-  }
-});
+        formMessage.textContent =
+          `Заявка ${result.orderId} отправлена! Ожидай подтверждения в Telegram.`;
+
+        event.currentTarget.reset();
+        amountInput.value = 1000;
+        updateTotal();
+
+      } catch (error) {
+        formMessage.textContent =
+          'Не удалось отправить заявку. Попробуй позже или свяжись с поддержкой.';
+        console.error(error);
+      } finally {
+        button.disabled = false;
+        button.textContent = 'Сформировать заявку ↗';
+      }
+    });
 
     document.getElementById('year').textContent = new Date().getFullYear();
     updateTotal();
-    const REVIEWS = [];
 
-const reviewsGrid = document.getElementById("reviewsGrid");
+    // PIXEL PAY — отзывы через Cloudflare Worker
+    const REVIEWS_API = 'https://pixel-pay-orders.workin332.workers.dev/reviews';
 
-if (reviewsGrid) {
-  if (REVIEWS.length === 0) {
-    const emptyMessage = document.createElement("div");
-    emptyMessage.className = "reviews-empty";
-    emptyMessage.textContent = "Пока нет отзывов.";
-    reviewsGrid.appendChild(emptyMessage);
-  } else {
-    REVIEWS.forEach(review => {
-      const card = document.createElement("article");
-      card.className = "review-card";
+    const reviewForm = document.getElementById('reviewForm');
+    const reviewsList = document.getElementById('reviewsList');
+    const reviewsCounter = document.getElementById('reviewsCounter');
+    const reviewMessage = document.getElementById('reviewMessage');
+    const reviewSubmit = document.getElementById('reviewSubmit');
 
-      const top = document.createElement("div");
-      top.className = "review-top";
+    function showReviewMessage(message) {
+      reviewMessage.textContent = message;
+      reviewMessage.style.display = 'block';
+    }
 
-      const author = document.createElement("span");
-      author.className = "review-author";
-      author.textContent = review.name;
+    function renderReviews(reviews) {
+      reviewsList.replaceChildren();
+      reviewsCounter.textContent = `Опубликовано отзывов: ${reviews.length}`;
 
-      const stars = document.createElement("span");
-      stars.className = "review-stars";
+      if (!reviews.length) {
+        const empty = document.createElement('div');
+        empty.className = 'reviews-empty';
+        empty.textContent = 'Пока нет опубликованных отзывов. Будь первым!';
+        reviewsList.appendChild(empty);
+        return;
+      }
 
-      const rating = Math.max(1, Math.min(5, Number(review.rating) || 1));
-      stars.textContent = "★".repeat(rating) + "☆".repeat(5 - rating);
+      reviews.forEach(review => {
+        const card = document.createElement('article');
+        card.className = 'review-item';
 
-      const text = document.createElement("p");
-      text.className = "review-text";
-      text.textContent = review.text;
+        const top = document.createElement('div');
+        top.className = 'review-item-top';
 
-      top.append(author, stars);
-      card.append(top, text);
-      reviewsGrid.appendChild(card);
+        const name = document.createElement('span');
+        name.className = 'review-item-name';
+        name.textContent = review.name;
+
+        const stars = document.createElement('span');
+        stars.className = 'review-item-stars';
+        const rating = Math.max(1, Math.min(5, Number(review.rating) || 1));
+        stars.textContent = '★'.repeat(rating) + '☆'.repeat(5 - rating);
+
+        const text = document.createElement('p');
+        text.className = 'review-item-text';
+        text.textContent = review.text;
+
+        top.append(name, stars);
+        card.append(top, text);
+        reviewsList.appendChild(card);
+      });
+    }
+
+    async function loadReviews() {
+      try {
+        const response = await fetch(REVIEWS_API);
+        if (!response.ok) throw new Error('Не удалось загрузить отзывы');
+
+        const data = await response.json();
+        if (!data.success || !Array.isArray(data.reviews)) {
+          throw new Error('Некорректный ответ сервера');
+        }
+
+        renderReviews(data.reviews);
+      } catch (error) {
+        console.error('Reviews load error:', error);
+        reviewsCounter.textContent = 'Отзывы временно недоступны';
+        reviewsList.replaceChildren();
+
+        const empty = document.createElement('div');
+        empty.className = 'reviews-empty';
+        empty.textContent = 'Не удалось загрузить отзывы. Попробуй позже.';
+        reviewsList.appendChild(empty);
+      }
+    }
+
+    reviewForm.addEventListener('submit', async event => {
+      event.preventDefault();
+
+      const name = document.getElementById('reviewName').value.trim();
+      const rating = Number(document.getElementById('reviewRating').value);
+      const text = document.getElementById('reviewText').value.trim();
+
+      if (name.length < 2 || name.length > 30 || text.length < 5 || text.length > 500) {
+        showReviewMessage('Проверь имя и текст отзыва.');
+        return;
+      }
+
+      reviewSubmit.disabled = true;
+      reviewSubmit.textContent = 'Отправляем...';
+
+      try {
+        const response = await fetch(REVIEWS_API, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, rating, text })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+          throw new Error(data.error || 'Ошибка отправки');
+        }
+
+        reviewForm.reset();
+        showReviewMessage('Спасибо! Отзыв отправлен на проверку перед публикацией.');
+      } catch (error) {
+        console.error('Review submit error:', error);
+        showReviewMessage('Не удалось отправить отзыв. Попробуй немного позже.');
+      } finally {
+        reviewSubmit.disabled = false;
+        reviewSubmit.textContent = 'Отправить отзыв ↗';
+      }
     });
-  }
-}
+
+    loadReviews();
   </script>
 </body>
 </html>

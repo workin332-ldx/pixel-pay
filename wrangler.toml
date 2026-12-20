@@ -1,0 +1,26 @@
+name = "pixel-pay-api"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+ENV = "test"                      # поставь "production" на боевом деплое
+ALLOWED_ORIGIN = "https://workin332-ldx.github.io"
+COMMISSION_PERCENT = "5"
+PAYMENT_PROVIDER = "manual_bank"  # перевод на реквизиты, подтверждение вручную по выписке ("mock" только для тестов)
+STEAM_PROVIDER = "manual"         # "sih" включает автовыдачу (нужен секрет SIH_API_KEY)
+PAYMENT_METHODS = "bank_transfer" # список через запятую
+
+# Реквизиты показываются клиентам, это не секрет. Подставь свои:
+BANK_DETAILS = '''{"title":"Перевод на MBANK","rows":[["Получатель","ИМЯ ПОЛУЧАТЕЛЯ"],["Номер карты / счёта","ВСТАВЬ_НОМЕР"],["Банк","MBANK"]],"note":"В комментарии к переводу укажи номер заказа. Переводи точную сумму."}'''
+
+[[d1_databases]]
+binding = "DB"
+database_name = "pixel-pay"
+database_id = "ВСТАВЬ_ID_ПОСЛЕ_wrangler_d1_create"
+
+# Секреты (НЕ в этот файл): wrangler secret put ADMIN_TOKEN
+#   MOCK_WEBHOOK_SECRET, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID,
+#   а также ключи выбранного платёжного провайдера и поставщика Steam.
+
+[triggers]
+crons = ["*/5 * * * *"]   # опрос заказов, ожидающих ответа поставщика

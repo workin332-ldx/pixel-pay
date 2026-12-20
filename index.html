@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -359,7 +358,7 @@
               </div>
               <button class="btn btn-primary full" type="submit">Сформировать заявку ↗</button>
               <div id="formMessage" class="toast" role="status"></div>
-              <p class="notice">Заявка отправляется в Telegram для дальнейшей обработки. Оплата на сайте пока не подключена.</p>
+              <p class="notice">Заказ выполняется только после подтверждения оплаты платёжной системой. Не вводи пароль Steam и коды.</p>
             </form>
           </div>
           <aside class="card" id="how">
@@ -444,7 +443,7 @@
           <details><summary>Что указывать — имя профиля или логин?</summary><p>Укажи логин Steam. Не запрашивай и не сообщай никому пароль или код Steam Guard.</p></details>
           <details><summary>Когда выполняется заказ?</summary><p>После подтверждения поступления оплаты и проверки данных заказа.</p></details>
           <details><summary>Как рассчитывается комиссия?</summary><p>К сумме пополнения добавляется 5%. Например, 1 000 ₽ + 50 ₽ = 1 050 ₽.</p></details>
-          <details><summary>Можно ли оплатить прямо на сайте?</summary><p>Пока нет: онлайн-оплату нужно отдельно подключить через подходящего платёжного провайдера.</p></details>
+          <details><summary>Можно ли оплатить прямо на сайте?</summary><p>Да: после заявки откроется страница оплаты. Заказ выполнится после того, как платёж подтвердит платёжная система.</p></details>
         </div>
       </div>
     </section>
@@ -508,7 +507,7 @@
 
       try {
         const response = await fetch(
-          'https://pixel-pay-orders.workin332.workers.dev/notify',
+          'https://pixel-pay-orders.workin332.workers.dev/order',
           {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -529,8 +528,7 @@
           throw new Error(result.error || 'Не удалось отправить заявку');
         }
 
-        formMessage.textContent =
-          `Заявка ${result.orderId} отправлена! Ожидай подтверждения в Telegram.`;
+        trackOrder(result.orderId, result.payUrl);
 
         form.reset();
         amountInput.value = 1000;
@@ -545,6 +543,37 @@
         button.textContent = 'Сформировать заявку ↗';
       }
     });
+
+    const ORDERS_API = 'https://pixel-pay-orders.workin332.workers.dev';
+    let pollTimer = null;
+
+    function trackOrder(orderId, payUrl) {
+      clearInterval(pollTimer);
+      formMessage.replaceChildren(`Заказ ${orderId} создан. `);
+      const link = document.createElement('a');
+      link.href = payUrl; link.target = '_blank'; link.rel = 'noopener';
+      link.style.cssText = 'color:var(--accent);font-weight:800;text-decoration:underline';
+      link.textContent = 'Перейти к оплате ↗';
+      formMessage.append(link, ' — после оплаты статус обновится сам.');
+      const texts = {
+        PAID: 'Оплата подтверждена ✔ Готовим пополнение...',
+        PROCESSING: 'Оплата подтверждена ✔ Пополняем Steam...',
+        COMPLETED: 'Готово! Steam пополнен ✔',
+        FAILED: 'Ошибка при обработке заказа. Напиши в поддержку, указав номер заказа.',
+        CANCELLED: 'Заказ отменён.', REFUNDED: 'Средства возвращены.',
+        EXPIRED: 'Время оплаты истекло. Создай заявку заново.'
+      };
+      let tries = 0;
+      pollTimer = setInterval(async () => {
+        if (++tries > 400) return clearInterval(pollTimer);
+        try {
+          const r = await fetch(`${ORDERS_API}/order-status?id=${encodeURIComponent(orderId)}`);
+          const d = await r.json();
+          if (texts[d.status]) formMessage.textContent = `Заказ ${orderId}: ${texts[d.status]}`;
+          if (['COMPLETED','FAILED','CANCELLED','REFUNDED','EXPIRED'].includes(d.status)) clearInterval(pollTimer);
+        } catch (e) { console.error(e); }
+      }, 5000);
+    }
 
     document.getElementById('year').textContent = new Date().getFullYear();
     updateTotal();

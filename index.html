@@ -276,6 +276,18 @@
       .reviews-section { padding: 60px 0; }
       .review-form-card, .review-list-card { padding: 20px; }
     }
+  
+    .review-form .star-rating { display: flex; flex-direction: row-reverse; justify-content: flex-end; gap: 4px; }
+    .review-form .star-rating input { position: absolute; opacity: 0; pointer-events: none; width: 1px; padding: 0; }
+    .review-form .star-rating label {
+      margin: 0; font-size: 34px; line-height: 1; cursor: pointer; color: rgba(154,171,197,.3);
+      transition: color .15s, transform .15s;
+    }
+    .review-form .star-rating label:hover,
+    .review-form .star-rating label:hover ~ label,
+    .review-form .star-rating input:checked ~ label { color: #ffc65c; }
+    .review-form .star-rating label:hover { transform: scale(1.12); }
+    .review-form .star-rating input:focus-visible + label { outline: 2px solid var(--accent); border-radius: 6px; }
   </style>
 </head>
 <body>
@@ -393,14 +405,14 @@
               <input id="reviewName" name="name" type="text" minlength="2" maxlength="30"
                 placeholder="Например, Алексей" autocomplete="name" required>
 
-              <label for="reviewRating">Оценка</label>
-              <select id="reviewRating" name="rating" required>
-                <option value="5">★★★★★ — Отлично</option>
-                <option value="4">★★★★☆ — Хорошо</option>
-                <option value="3">★★★☆☆ — Нормально</option>
-                <option value="2">★★☆☆☆ — Плохо</option>
-                <option value="1">★☆☆☆☆ — Очень плохо</option>
-              </select>
+              <label>Оценка</label>
+              <div class="star-rating" role="radiogroup" aria-label="Оценка">
+                <input type="radio" id="st5" name="rating" value="5" checked><label for="st5" title="Отлично">★</label>
+                <input type="radio" id="st4" name="rating" value="4"><label for="st4" title="Хорошо">★</label>
+                <input type="radio" id="st3" name="rating" value="3"><label for="st3" title="Нормально">★</label>
+                <input type="radio" id="st2" name="rating" value="2"><label for="st2" title="Плохо">★</label>
+                <input type="radio" id="st1" name="rating" value="1"><label for="st1" title="Очень плохо">★</label>
+              </div>
 
               <label for="reviewText">Твой отзыв</label>
               <textarea id="reviewText" name="text" minlength="5" maxlength="500"
@@ -415,7 +427,7 @@
 
           <div class="review-list-card">
             <h3>Что говорят пользователи</h3>
-            <p class="review-card-subtitle">Здесь отображаются отзывы, прошедшие проверку.</p>
+            <p class="review-card-subtitle">Свежие отзывы наших клиентов.</p>
             <div class="review-counter" id="reviewsCounter">Загружаем отзывы...</div>
             <div class="review-list" id="reviewsList">
               <div class="reviews-empty">Загружаем отзывы...</div>
@@ -487,7 +499,8 @@
         return;
       }
 
-      const button = event.currentTarget.querySelector('button[type="submit"]');
+      const form = event.currentTarget;
+      const button = form.querySelector('button[type="submit"]');
       button.disabled = true;
       button.textContent = 'Отправляем заявку...';
       formMessage.style.display = 'block';
@@ -519,7 +532,7 @@
         formMessage.textContent =
           `Заявка ${result.orderId} отправлена! Ожидай подтверждения в Telegram.`;
 
-        event.currentTarget.reset();
+        form.reset();
         amountInput.value = 1000;
         updateTotal();
 
@@ -537,7 +550,9 @@
     updateTotal();
 
     // PIXEL PAY — отзывы через Cloudflare Worker
-    const REVIEWS_API = 'https://pixel-pay-orders.workin332.workers.dev/reviews';
+    const SB_URL = 'https://zkajkipwdeuhkzwrwegm.supabase.co';
+    const SB_KEY = 'sb_publishable_rsMjurm5Jsv6pD1qPkpxvA_KVxPd1cP';
+    const SB_HEADERS = { apikey: SB_KEY, 'Content-Type': 'application/json' };
 
     const reviewForm = document.getElementById('reviewForm');
     const reviewsList = document.getElementById('reviewsList');
@@ -590,15 +605,14 @@
 
     async function loadReviews() {
       try {
-        const response = await fetch(REVIEWS_API);
+        const response = await fetch(
+          `${SB_URL}/rest/v1/reviews?select=name,rating,text&order=created_at.desc&limit=50`,
+          { headers: SB_HEADERS }
+        );
         if (!response.ok) throw new Error('Не удалось загрузить отзывы');
-
-        const data = await response.json();
-        if (!data.success || !Array.isArray(data.reviews)) {
-          throw new Error('Некорректный ответ сервера');
-        }
-
-        renderReviews(data.reviews);
+        const reviews = await response.json();
+        if (!Array.isArray(reviews)) throw new Error('Некорректный ответ сервера');
+        renderReviews(reviews);
       } catch (error) {
         console.error('Reviews load error:', error);
         reviewsCounter.textContent = 'Отзывы временно недоступны';
@@ -615,7 +629,7 @@
       event.preventDefault();
 
       const name = document.getElementById('reviewName').value.trim();
-      const rating = Number(document.getElementById('reviewRating').value);
+      const rating = Number(reviewForm.querySelector('input[name="rating"]:checked')?.value || 5);
       const text = document.getElementById('reviewText').value.trim();
 
       if (name.length < 2 || name.length > 30 || text.length < 5 || text.length > 500) {
@@ -623,27 +637,35 @@
         return;
       }
 
+      if (/https?:\/\/|www\./i.test(name + text)) {
+        showReviewMessage('Ссылки в отзывах не разрешены.');
+        return;
+      }
+      let last = 0;
+      try { last = Number(localStorage.getItem('ppLastReview') || 0); } catch {}
+      if (Date.now() - last < 60000) {
+        showReviewMessage('Подожди минуту перед следующим отзывом.');
+        return;
+      }
+
       reviewSubmit.disabled = true;
       reviewSubmit.textContent = 'Отправляем...';
 
       try {
-        const response = await fetch(REVIEWS_API, {
+        const response = await fetch(`${SB_URL}/rest/v1/reviews`, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { ...SB_HEADERS, Prefer: 'return=minimal' },
           body: JSON.stringify({ name, rating, text })
         });
-
-        const data = await response.json();
-
-        if (!response.ok || !data.success) {
-          throw new Error(data.error || 'Ошибка отправки');
-        }
+        if (!response.ok) throw new Error('HTTP ' + response.status + ' ' + (await response.text()));
+        try { localStorage.setItem('ppLastReview', String(Date.now())); } catch {}
 
         reviewForm.reset();
-        showReviewMessage('Спасибо! Отзыв отправлен на проверку перед публикацией.');
+        showReviewMessage('Спасибо! Твой отзыв опубликован.');
+        loadReviews();
       } catch (error) {
         console.error('Review submit error:', error);
-        showReviewMessage('Не удалось отправить отзыв. Попробуй немного позже.');
+        showReviewMessage('Не удалось отправить отзыв: ' + (error && error.message ? error.message : error).toString().slice(0, 160));
       } finally {
         reviewSubmit.disabled = false;
         reviewSubmit.textContent = 'Отправить отзыв ↗';

@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#070b16">
   <title>PIXEL PAY — Пополнение Steam</title>
   <meta name="description" content="Удобное оформление заказа на пополнение Steam.">
-
   <style>
+    /* PIXEL PAY — основные настройки дизайна находятся здесь */
     :root {
       --bg: #070b16;
       --panel: #0e1628;
@@ -20,461 +20,140 @@
       --border: rgba(115, 174, 255, .18);
       --radius: 22px;
     }
-
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-
     body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
+      margin: 0; background: var(--bg); color: var(--text);
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       line-height: 1.5;
     }
-
     a { color: inherit; text-decoration: none; }
-    button, input, select { font: inherit; }
-
-    .container {
-      width: min(1120px, calc(100% - 36px));
-      margin: 0 auto;
-    }
-
+    button, input { font: inherit; }
+    .container { width: min(1120px, calc(100% - 36px)); margin: 0 auto; }
     .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      padding: 22px 0;
-      border-bottom: 1px solid rgba(255,255,255,.06);
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 18px; padding: 22px 0; border-bottom: 1px solid rgba(255,255,255,.06);
     }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      font-weight: 900;
-      letter-spacing: .08em;
-    }
-
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 900; letter-spacing: .08em; }
     .brand-mark {
-      display: grid;
-      place-items: center;
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
+      display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #04101e;
-      box-shadow: 0 0 28px rgba(57,186,255,.25);
-      font-size: 20px;
+      color: #04101e; box-shadow: 0 0 28px rgba(57,186,255,.25); font-size: 20px;
     }
-
     .brand span:last-child { font-size: 16px; }
-
-    .nav-link {
-      color: var(--muted);
-      font-size: 14px;
-    }
-
+    .nav-link { color: var(--muted); font-size: 14px; }
     .nav-link:hover { color: var(--text); }
-
     .pill {
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 9px 14px;
-      color: #ccecff;
-      font-size: 13px;
-      background: rgba(57,186,255,.06);
+      border: 1px solid var(--border); border-radius: 999px; padding: 9px 14px;
+      color: #ccecff; font-size: 13px; background: rgba(57,186,255,.06);
     }
-
     .hero {
-      position: relative;
-      overflow: hidden;
-      padding: 82px 0 64px;
-      background:
-        radial-gradient(ellipse at 75% 20%, rgba(24,119,255,.18), transparent 40%),
-        radial-gradient(ellipse at 12% 50%, rgba(57,186,255,.09), transparent 35%);
+      position: relative; overflow: hidden; padding: 82px 0 64px;
+      background: radial-gradient(ellipse at 75% 20%, rgba(24,119,255,.18), transparent 40%),
+                  radial-gradient(ellipse at 12% 50%, rgba(57,186,255,.09), transparent 35%);
     }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.15fr .85fr;
-      gap: 44px;
-      align-items: center;
-    }
-
-    .eyebrow {
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: .16em;
-      font-size: 12px;
-      font-weight: 800;
-    }
-
-    h1 {
-      font-size: clamp(42px, 6vw, 72px);
-      line-height: .99;
-      letter-spacing: -.055em;
-      margin: 18px 0;
-      max-width: 700px;
-    }
-
-    h1 .shine {
-      color: var(--accent);
-      text-shadow: 0 0 34px rgba(57,186,255,.24);
-    }
-
-    .hero p {
-      color: var(--muted);
-      font-size: 17px;
-      max-width: 520px;
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 28px;
-    }
-
+    .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 44px; align-items: center; }
+    .eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: .16em; font-size: 12px; font-weight: 800; }
+    h1 { font-size: clamp(42px, 6vw, 72px); line-height: .99; letter-spacing: -.055em; margin: 18px 0; max-width: 700px; }
+    h1 .shine { color: var(--accent); text-shadow: 0 0 34px rgba(57,186,255,.24); }
+    .hero p { color: var(--muted); font-size: 17px; max-width: 520px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
     .btn {
-      border: 0;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 13px;
-      padding: 14px 20px;
-      font-weight: 800;
-      transition: transform .18s, filter .18s;
+      border: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 13px; padding: 14px 20px; font-weight: 800; transition: transform .18s, filter .18s;
     }
-
-    .btn:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.08);
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #04101d;
-      box-shadow: 0 10px 30px rgba(24,119,255,.22);
-    }
-
-    .btn-secondary {
-      color: var(--text);
-      border: 1px solid var(--border);
-      background: rgba(255,255,255,.035);
-    }
-
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #04101d; box-shadow: 0 10px 30px rgba(24,119,255,.22); }
+    .btn-secondary { color: var(--text); border: 1px solid var(--border); background: rgba(255,255,255,.035); }
     .hero-art {
-      min-height: 330px;
-      border: 1px solid var(--border);
-      border-radius: 30px;
-      padding: 28px;
+      min-height: 330px; border: 1px solid var(--border); border-radius: 30px; padding: 28px;
       background: linear-gradient(145deg, rgba(19,38,69,.94), rgba(9,15,29,.96));
       box-shadow: inset 0 1px rgba(255,255,255,.05), 0 25px 80px rgba(0,0,0,.22);
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      position: relative; display: flex; flex-direction: column; justify-content: space-between;
     }
-
-    .art-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
+    .art-top { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 13px; }
     .steam-symbol {
-      width: 94px;
-      height: 94px;
-      border-radius: 28px;
-      display: grid;
-      place-items: center;
-      margin: 28px auto 20px;
-      font-size: 45px;
-      font-weight: 900;
-      color: #eaf8ff;
-      border: 1px solid rgba(110,202,255,.35);
+      width: 94px; height: 94px; border-radius: 28px; display: grid; place-items: center; margin: 28px auto 20px;
+      font-size: 45px; font-weight: 900; color: #eaf8ff; border: 1px solid rgba(110,202,255,.35);
       background: radial-gradient(circle at 35% 25%, #235d90, #0a1b34 68%);
       box-shadow: 0 0 65px rgba(57,186,255,.19);
     }
-
-    .art-title {
-      text-align: center;
-      font-size: 25px;
-      font-weight: 850;
-    }
-
-    .art-sub {
-      text-align: center;
-      color: var(--muted);
-      font-size: 13px;
-      margin-top: 5px;
-    }
-
+    .art-title { text-align: center; font-size: 25px; font-weight: 850; }
+    .art-sub { text-align: center; color: var(--muted); font-size: 13px; margin-top: 5px; }
     .art-bottom { display: flex; gap: 10px; }
-
-    .mini-stat {
-      flex: 1;
-      background: rgba(255,255,255,.035);
-      border: 1px solid rgba(255,255,255,.06);
-      padding: 12px;
-      border-radius: 14px;
-    }
-
-    .mini-stat strong {
-      display: block;
-      color: var(--accent);
-      font-size: 17px;
-    }
-
-    .mini-stat span {
-      color: var(--muted);
-      font-size: 11px;
-    }
-
+    .mini-stat { flex: 1; background: rgba(255,255,255,.035); border: 1px solid rgba(255,255,255,.06); padding: 12px; border-radius: 14px; }
+    .mini-stat strong { display: block; color: var(--accent); font-size: 17px; }
+    .mini-stat span { color: var(--muted); font-size: 11px; }
     section { padding: 66px 0; }
-
     .section-head { margin-bottom: 28px; }
-
-    .section-head h2 {
-      font-size: clamp(28px, 4vw, 40px);
-      letter-spacing: -.035em;
-      margin: 8px 0;
-    }
-
-    .section-head p {
-      color: var(--muted);
-      margin: 0;
-    }
-
-    .order-grid {
-      display: grid;
-      grid-template-columns: 1fr .8fr;
-      gap: 22px;
-      align-items: start;
-    }
-
-    .card {
-      background: linear-gradient(145deg, rgba(17,30,53,.95), rgba(12,20,36,.95));
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 26px;
-    }
-
+    .section-head h2 { font-size: clamp(28px, 4vw, 40px); letter-spacing: -.035em; margin: 8px 0; }
+    .section-head p { color: var(--muted); margin: 0; }
+    .order-grid { display: grid; grid-template-columns: 1fr .8fr; gap: 22px; align-items: start; }
+    .card { background: linear-gradient(145deg, rgba(17,30,53,.95), rgba(12,20,36,.95)); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px; }
     .card h3 { margin: 0 0 8px; font-size: 21px; }
-
-    .subtext {
-      color: var(--muted);
-      font-size: 13px;
-      margin: 0 0 22px;
-    }
-
-    label {
-      display: block;
-      color: #d9e8ff;
-      font-size: 13px;
-      font-weight: 700;
-      margin: 17px 0 8px;
-    }
-
+    .subtext { color: var(--muted); font-size: 13px; margin: 0 0 22px; }
+    label { display: block; color: #d9e8ff; font-size: 13px; font-weight: 700; margin: 17px 0 8px; }
     input {
-      width: 100%;
-      border: 1px solid rgba(140,180,235,.2);
-      border-radius: 12px;
-      padding: 14px 15px;
-      color: var(--text);
-      background: #080f1e;
-      outline: none;
+      width: 100%; border: 1px solid rgba(140,180,235,.2); border-radius: 12px; padding: 14px 15px;
+      color: var(--text); background: #080f1e; outline: none;
     }
-
-    input:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(57,186,255,.1);
-    }
-
-    .hint {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 7px;
-    }
-
-    .amount-chips {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 10px;
-    }
-
-    .chip {
-      border: 1px solid var(--border);
-      background: rgba(255,255,255,.035);
-      color: #dcecff;
-      padding: 8px 12px;
-      border-radius: 10px;
-      cursor: pointer;
-      font-size: 13px;
-    }
-
+    input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(57,186,255,.1); }
+    .hint { font-size: 12px; color: var(--muted); margin-top: 7px; }
+    .amount-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .chip { border: 1px solid var(--border); background: rgba(255,255,255,.035); color: #dcecff; padding: 8px 12px; border-radius: 10px; cursor: pointer; font-size: 13px; }
     .chip:hover { border-color: var(--accent); }
-
-    .total-box {
-      margin: 20px 0;
-      padding: 18px;
-      border-radius: 16px;
-      background: rgba(57,186,255,.07);
-      border: 1px solid rgba(57,186,255,.2);
-    }
-
-    .total-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      color: var(--muted);
-      font-size: 14px;
-      margin: 5px 0;
-    }
-
-    .total-row.final {
-      color: var(--text);
-      font-size: 19px;
-      font-weight: 850;
-      border-top: 1px solid rgba(255,255,255,.1);
-      padding-top: 12px;
-      margin-top: 12px;
-    }
-
+    .total-box { margin: 20px 0; padding: 18px; border-radius: 16px; background: rgba(57,186,255,.07); border: 1px solid rgba(57,186,255,.2); }
+    .total-row { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 14px; margin: 5px 0; }
+    .total-row.final { color: var(--text); font-size: 19px; font-weight: 850; border-top: 1px solid rgba(255,255,255,.1); padding-top: 12px; margin-top: 12px; }
     .full { width: 100%; }
-
-    .notice {
-      color: var(--muted);
-      font-size: 12px;
-      margin-top: 14px;
-    }
-
+    .notice { color: var(--muted); font-size: 12px; margin-top: 14px; }
     .steps { display: grid; gap: 12px; }
-
-    .step {
-      display: flex;
-      gap: 14px;
-      padding: 15px 0;
-      border-bottom: 1px solid rgba(255,255,255,.07);
-    }
-
+    .step { display: flex; gap: 14px; padding: 15px 0; border-bottom: 1px solid rgba(255,255,255,.07); }
     .step:last-child { border-bottom: 0; }
-
-    .step-num {
-      flex: 0 0 34px;
-      height: 34px;
-      display: grid;
-      place-items: center;
-      border-radius: 11px;
-      background: rgba(57,186,255,.1);
-      color: var(--accent);
-      font-weight: 900;
-    }
-
-    .step strong {
-      display: block;
-      font-size: 14px;
-      margin-bottom: 3px;
-    }
-
-    .step span {
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .features {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-
-    .feature {
-      padding: 22px;
-      border-radius: 18px;
-      border: 1px solid var(--border);
-      background: rgba(255,255,255,.025);
-    }
-
+    .step-num { flex: 0 0 34px; height: 34px; display: grid; place-items: center; border-radius: 11px; background: rgba(57,186,255,.1); color: var(--accent); font-weight: 900; }
+    .step strong { display: block; font-size: 14px; margin-bottom: 3px; }
+    .step span { color: var(--muted); font-size: 13px; }
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .feature { padding: 22px; border-radius: 18px; border: 1px solid var(--border); background: rgba(255,255,255,.025); }
     .feature-icon { font-size: 23px; margin-bottom: 13px; }
     .feature h3 { margin: 0 0 7px; font-size: 16px; }
-
-    .feature p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 13px;
+    .feature p { margin: 0; color: var(--muted); font-size: 13px; }
+    .faq { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    details { padding: 18px; border: 1px solid var(--border); border-radius: 15px; background: rgba(255,255,255,.025); }
+    summary { cursor: pointer; font-weight: 750; font-size: 14px; }
+    details p { color: var(--muted); font-size: 13px; margin-bottom: 0; }
+    footer { border-top: 1px solid rgba(255,255,255,.07); padding: 25px 0 35px; color: var(--muted); font-size: 12px; }
+    .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+    .toast { display:none; margin-top: 14px; padding: 12px; border-radius: 12px; color: #ccecff; background: rgba(57,186,255,.08); border: 1px solid rgba(57,186,255,.2); font-size: 13px; }
+    @media (max-width: 800px) {
+      .hero { padding: 55px 0 42px; }
+      .hero-grid, .order-grid { grid-template-columns: 1fr; }
+      .hero-art { min-height: 300px; }
+      section { padding: 48px 0; }
+      .features { grid-template-columns: 1fr; }
+      .faq { grid-template-columns: 1fr; }
+      .nav-link { display: none; }
+    }
+    @media (max-width: 430px) {
+      .container { width: min(100% - 24px, 1120px); }
+      .card { padding: 19px; }
+      .hero-art { padding: 20px; }
+      .art-bottom { gap: 7px; }
+      .mini-stat { padding: 9px; }
     }
 
-    .faq {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-
-    details {
-      padding: 18px;
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      background: rgba(255,255,255,.025);
-    }
-
-    summary {
-      cursor: pointer;
-      font-weight: 750;
-      font-size: 14px;
-    }
-
-    details p {
-      color: var(--muted);
-      font-size: 13px;
-      margin-bottom: 0;
-    }
-
-    footer {
-      border-top: 1px solid rgba(255,255,255,.07);
-      padding: 25px 0 35px;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .footer-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
-
-    .toast {
-      display: none;
-      margin-top: 14px;
-      padding: 12px;
-      border-radius: 12px;
-      color: #ccecff;
-      background: rgba(57,186,255,.08);
-      border: 1px solid rgba(57,186,255,.2);
-      font-size: 13px;
-      overflow-wrap: anywhere;
-    }
-
+    /* PIXEL PAY — REVIEWS */
     .reviews-section {
       padding: 80px 0;
       background:
         radial-gradient(ellipse at 50% 0%, rgba(24,119,255,.10), transparent 55%),
         var(--bg);
     }
-
     .reviews-heading {
       text-align: center;
       max-width: 650px;
       margin: 0 auto 38px;
     }
-
     .reviews-tag {
       display: inline-block;
       color: var(--accent);
@@ -484,22 +163,18 @@
       text-transform: uppercase;
       margin-bottom: 12px;
     }
-
     .reviews-heading h2 {
       margin: 0 0 12px;
       font-size: clamp(27px, 4vw, 38px);
       letter-spacing: -.04em;
     }
-
     .reviews-heading p { margin: 0; color: var(--muted); }
-
     .reviews-layout {
       display: grid;
       grid-template-columns: .85fr 1.15fr;
       gap: 22px;
       align-items: start;
     }
-
     .review-form-card,
     .review-list-card {
       background: linear-gradient(145deg, rgba(17,30,53,.96), rgba(11,19,35,.96));
@@ -508,19 +183,9 @@
       padding: 25px;
       box-shadow: 0 18px 55px rgba(0,0,0,.18);
     }
-
     .review-form-card h3,
-    .review-list-card h3 {
-      margin: 0 0 7px;
-      font-size: 19px;
-    }
-
-    .review-card-subtitle {
-      color: var(--muted);
-      font-size: 13px;
-      margin: 0 0 22px;
-    }
-
+    .review-list-card h3 { margin: 0 0 7px; font-size: 19px; }
+    .review-card-subtitle { color: var(--muted); font-size: 13px; margin: 0 0 22px; }
     .review-form label {
       display: block;
       color: #dceaff;
@@ -528,7 +193,6 @@
       font-weight: 650;
       margin: 15px 0 8px;
     }
-
     .review-form input,
     .review-form select,
     .review-form textarea {
@@ -541,22 +205,16 @@
       padding: 13px 14px;
       outline: none;
       font: inherit;
+      transition: border-color .2s, box-shadow .2s;
     }
-
-    .review-form textarea {
-      min-height: 115px;
-      resize: vertical;
-    }
-
+    .review-form textarea { min-height: 115px; resize: vertical; }
     .review-form input:focus,
     .review-form select:focus,
     .review-form textarea:focus {
       border-color: var(--accent);
       box-shadow: 0 0 0 3px rgba(57,186,255,.10);
     }
-
     .review-form select option { background: #0e1628; }
-
     .review-submit {
       width: 100%;
       margin-top: 18px;
@@ -567,13 +225,10 @@
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       font-weight: 850;
       cursor: pointer;
+      transition: transform .2s, filter .2s;
     }
-
-    .review-submit:disabled {
-      opacity: .6;
-      cursor: not-allowed;
-    }
-
+    .review-submit:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .review-submit:disabled { opacity: .6; cursor: wait; transform: none; }
     .review-message {
       display: none;
       margin-top: 14px;
@@ -584,15 +239,30 @@
       color: #ccecff;
       font-size: 13px;
     }
-
-    .review-counter {
-      color: var(--muted);
-      font-size: 12px;
-      margin-bottom: 17px;
-    }
-
+    .review-counter { color: var(--muted); font-size: 12px; margin-bottom: 17px; }
     .review-list { display: grid; gap: 13px; }
-
+    .review-item {
+      padding: 18px;
+      border: 1px solid rgba(115,174,255,.13);
+      border-radius: 15px;
+      background: rgba(4,10,22,.38);
+    }
+    .review-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .review-item-name { font-weight: 800; color: var(--text); }
+    .review-item-stars { color: #ffc65c; letter-spacing: 2px; white-space: nowrap; }
+    .review-item-text {
+      color: #bdcbe0;
+      font-size: 14px;
+      line-height: 1.65;
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
     .reviews-empty {
       padding: 35px 18px;
       text-align: center;
@@ -601,431 +271,386 @@
       color: var(--muted);
       font-size: 14px;
     }
-
     @media (max-width: 800px) {
-      .hero { padding: 55px 0 42px; }
-      .hero-grid, .order-grid { grid-template-columns: 1fr; }
-      .hero-art { min-height: 300px; }
-      section { padding: 48px 0; }
-      .features, .faq, .reviews-layout { grid-template-columns: 1fr; }
-      .nav-link { display: none; }
+      .reviews-layout { grid-template-columns: 1fr; }
       .reviews-section { padding: 60px 0; }
       .review-form-card, .review-list-card { padding: 20px; }
     }
-
-    @media (max-width: 430px) {
-      .container { width: min(100% - 24px, 1120px); }
-      .card { padding: 19px; }
-      .hero-art { padding: 20px; }
-      .art-bottom { gap: 7px; }
-      .mini-stat { padding: 9px; }
-    }
   </style>
 </head>
-
 <body>
-
-<header class="container nav">
-  <a class="brand" href="#" aria-label="PIXEL PAY — главная">
-    <span class="brand-mark">P</span>
-    <span>PIXEL <span style="color:var(--accent)">PAY</span></span>
-  </a>
-  <a class="nav-link" href="#how">Как это работает</a>
-  <a class="nav-link" href="#faq">Вопросы</a>
-  <a class="nav-link" href="#reviews">Отзывы</a>
-  <span class="pill">Пополнение Steam</span>
-</header>
-
-<main>
-
-  <section class="hero">
-    <div class="container hero-grid">
-      <div>
-        <div class="eyebrow">Игровые платежи — проще</div>
-        <h1>Твой следующий уровень — <span class="shine">ближе.</span></h1>
-        <p>Оформи заявку на пополнение Steam. Укажи логин и сумму — стоимость с комиссией будет рассчитана автоматически.</p>
-        <div class="actions">
-          <a class="btn btn-primary" href="#order">Пополнить Steam ↗</a>
-          <a class="btn btn-secondary" href="#how">Как это работает</a>
-        </div>
-      </div>
-
-      <div class="hero-art">
-        <div class="art-top">
-          <span>PIXEL PAY / TOP-UP</span>
-          <span>● ONLINE</span>
-        </div>
-        <div>
-          <div class="steam-symbol">S</div>
-          <div class="art-title">Пополнение Steam</div>
-          <div class="art-sub">Простое оформление заказа</div>
-        </div>
-        <div class="art-bottom">
-          <div class="mini-stat">
-            <strong>5%</strong>
-            <span>Комиссия сервиса</span>
-          </div>
-          <div class="mini-stat">
-            <strong>24/7</strong>
-            <span>Заявки на сайте</span>
-          </div>
-          <div class="mini-stat">
-            <strong>RUB</strong>
-            <span>Расчёт в рублях</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="order">
-    <div class="container">
-      <div class="section-head">
-        <div class="eyebrow">Начни здесь</div>
-        <h2>Оформи пополнение</h2>
-        <p>Заполни данные, проверь сумму и сформируй заказ.</p>
-      </div>
-
-      <div class="order-grid">
-        <div class="card">
-          <h3>Данные заказа</h3>
-          <p class="subtext">Не вводи пароль Steam или код Steam Guard — нужен только логин.</p>
-
-          <form id="orderForm">
-            <label for="steamLogin">Логин Steam</label>
-            <input
-              id="steamLogin"
-              name="steamLogin"
-              placeholder="Например, player123"
-              autocomplete="off"
-              maxlength="64"
-              required
-            >
-
-            <div class="hint">Именно логин аккаунта, а не пароль.</div>
-
-            <label for="amount">Сумма пополнения (₽)</label>
-            <input
-              id="amount"
-              name="amount"
-              type="number"
-              min="100"
-              max="100000"
-              step="50"
-              value="1000"
-              required
-            >
-
-            <div class="amount-chips">
-              <button class="chip" type="button" data-amount="500">500 ₽</button>
-              <button class="chip" type="button" data-amount="1000">1 000 ₽</button>
-              <button class="chip" type="button" data-amount="2000">2 000 ₽</button>
-              <button class="chip" type="button" data-amount="3000">3 000 ₽</button>
-            </div>
-
-            <div class="total-box" aria-live="polite">
-              <div class="total-row">
-                <span>Сумма пополнения</span>
-                <strong id="baseTotal">1 000 ₽</strong>
-              </div>
-              <div class="total-row">
-                <span>Комиссия (5%)</span>
-                <strong id="feeTotal">50 ₽</strong>
-              </div>
-              <div class="total-row final">
-                <span>К оплате</span>
-                <strong id="grandTotal">1 050 ₽</strong>
-              </div>
-            </div>
-
-            <button class="btn btn-primary full" type="submit">
-              Сформировать заявку ↗
-            </button>
-
-            <div id="formMessage" class="toast" role="status" aria-live="polite"></div>
-
-            <p class="notice">
-              После формирования скопируй заказ и передай его оператору.
-              Оплата и пополнение пока обрабатываются вручную.
-            </p>
-          </form>
-        </div>
-
-        <aside class="card" id="how">
-          <h3>Как это работает</h3>
-          <p class="subtext">Заявки обрабатываются вручную.</p>
-
-          <div class="steps">
-            <div class="step">
-              <div class="step-num">1</div>
-              <div>
-                <strong>Укажи логин и сумму</strong>
-                <span>Проверь, что логин написан без ошибок.</span>
-              </div>
-            </div>
-
-            <div class="step">
-              <div class="step-num">2</div>
-              <div>
-                <strong>Сформируй заказ</strong>
-                <span>Сайт посчитает итоговую сумму с комиссией 5%.</span>
-              </div>
-            </div>
-
-            <div class="step">
-              <div class="step-num">3</div>
-              <div>
-                <strong>Передай заказ оператору</strong>
-                <span>Скопируй сформированные данные и отправь оператору.</span>
-              </div>
-            </div>
-
-            <div class="step">
-              <div class="step-num">4</div>
-              <div>
-                <strong>Дождись проверки</strong>
-                <span>Пополнение выполняется только после подтверждения оплаты.</span>
-              </div>
-            </div>
-          </div>
-        </aside>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="container">
-      <div class="section-head">
-        <div class="eyebrow">Почему PIXEL PAY</div>
-        <h2>Просто. Понятно. Без лишнего.</h2>
-      </div>
-
-      <div class="features">
-        <article class="feature">
-          <div class="feature-icon">⚡</div>
-          <h3>Быстрое оформление</h3>
-          <p>Укажи данные один раз и сформируй заказ.</p>
-        </article>
-
-        <article class="feature">
-          <div class="feature-icon">◈</div>
-          <h3>Понятная комиссия</h3>
-          <p>Комиссия 5% отображается до оформления заказа.</p>
-        </article>
-
-        <article class="feature">
-          <div class="feature-icon">♧</div>
-          <h3>Поддержка</h3>
-          <p>По вопросам заказа можно обратиться к оператору.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="reviews-section" id="reviews">
-    <div class="container">
-      <div class="reviews-heading">
-        <span class="reviews-tag">PIXEL PAY COMMUNITY</span>
-        <h2>Отзывы пользователей</h2>
-        <p>Твоё мнение помогает нам становиться лучше.</p>
-      </div>
-
-      <div class="reviews-layout">
-        <div class="review-form-card">
-          <h3>Оставить отзыв</h3>
-          <p class="review-card-subtitle">
-            Раздел отзывов временно отключён.
-          </p>
-
-          <form class="review-form" id="reviewForm">
-            <label for="reviewName">Твоё имя</label>
-            <input id="reviewName" type="text" disabled placeholder="Временно недоступно">
-
-            <label for="reviewRating">Оценка</label>
-            <select id="reviewRating" disabled>
-              <option>Временно недоступно</option>
-            </select>
-
-            <label for="reviewText">Твой отзыв</label>
-            <textarea id="reviewText" disabled placeholder="Отправка отзывов пока не работает."></textarea>
-
-            <button class="review-submit" type="button" disabled>
-              Отзывы временно отключены
-            </button>
-          </form>
-        </div>
-
-        <div class="review-list-card">
-          <h3>Что говорят пользователи</h3>
-          <p class="review-card-subtitle">
-            Отзывы появятся после подключения системы публикации.
-          </p>
-          <div class="review-counter">Раздел временно отключён</div>
-          <div class="reviews-empty">
-            Отзывы пока недоступны.
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="faq">
-    <div class="container">
-      <div class="section-head">
-        <div class="eyebrow">FAQ</div>
-        <h2>Частые вопросы</h2>
-      </div>
-
-      <div class="faq">
-        <details>
-          <summary>Что указывать — имя профиля или логин?</summary>
-          <p>Укажи логин Steam. Не сообщай никому пароль или код Steam Guard.</p>
-        </details>
-
-        <details>
-          <summary>Когда выполняется заказ?</summary>
-          <p>После подтверждения поступления оплаты и проверки данных заказа.</p>
-        </details>
-
-        <details>
-          <summary>Как рассчитывается комиссия?</summary>
-          <p>К сумме пополнения добавляется 5%. Например, 1 000 ₽ + 50 ₽ = 1 050 ₽.</p>
-        </details>
-
-        <details>
-          <summary>Можно ли оплатить прямо на сайте?</summary>
-          <p>Пока нет. Онлайн-оплата не подключена.</p>
-        </details>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<footer>
-  <div class="container footer-row">
-    <a class="brand" href="#">
-      <span class="brand-mark">P</span>
-      <span>PIXEL <span style="color:var(--accent)">PAY</span></span>
+  <header class="container nav">
+    <a class="brand" href="#" aria-label="PIXEL PAY — главная">
+      <span class="brand-mark">P</span><span>PIXEL <span style="color:var(--accent)">PAY</span></span>
     </a>
+    <a class="nav-link" href="#how">Как это работает</a>
+    <a class="nav-link" href="#faq">Вопросы</a>
+    <a class="nav-link" href="#reviews">Отзывы</a>
+    <span class="pill">Пополнение Steam</span>
+  </header>
 
-    <span>Неофициальный сервис. Не связан с Valve или Steam.</span>
-    <span>© <span id="year"></span> PIXEL PAY</span>
-  </div>
-</footer>
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Игровые платежи — проще</div>
+          <h1>Твой следующий уровень — <span class="shine">ближе.</span></h1>
+          <p>Оформи заявку на пополнение Steam за пару минут. Укажи логин и сумму — стоимость с комиссией будет рассчитана автоматически.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#order">Пополнить Steam <span aria-hidden="true">&nbsp;↗</span></a>
+            <a class="btn btn-secondary" href="#how">Как это работает</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Карточка сервиса Steam">
+          <div class="art-top"><span>PIXEL PAY / TOP-UP</span><span>● ONLINE</span></div>
+          <div>
+            <div class="steam-symbol">S</div>
+            <div class="art-title">Пополнение Steam</div>
+            <div class="art-sub">Быстрое оформление заказа вручную</div>
+          </div>
+          <div class="art-bottom">
+            <div class="mini-stat"><strong>5%</strong><span>Комиссия сервиса</span></div>
+            <div class="mini-stat"><strong>24/7</strong><span>Заявки на сайте</span></div>
+            <div class="mini-stat"><strong>RUB</strong><span>Расчёт в рублях</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<script>
-  // Настройки комиссии
-  const COMMISSION_PERCENT = 5;
+    <section id="order">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Начни здесь</div>
+          <h2>Оформи пополнение</h2>
+          <p>Заполни данные, проверь сумму и отправь заявку.</p>
+        </div>
+        <div class="order-grid">
+          <div class="card">
+            <h3>Данные заказа</h3>
+            <p class="subtext">Не вводи пароль Steam или код Steam Guard — нужен только логин.</p>
+            <form id="orderForm">
+              <label for="steamLogin">Логин Steam</label>
+              <input id="steamLogin" name="steamLogin" placeholder="Например, player123" autocomplete="off" required>
+              <div class="hint">Именно логин аккаунта, а не пароль.</div>
+              <label for="amount">Сумма пополнения (₽)</label>
+              <input id="amount" name="amount" type="number" min="100" step="50" value="1000" required>
+              <div class="amount-chips">
+                <button class="chip" type="button" data-amount="500">500 ₽</button>
+                <button class="chip" type="button" data-amount="1000">1 000 ₽</button>
+                <button class="chip" type="button" data-amount="2000">2 000 ₽</button>
+                <button class="chip" type="button" data-amount="3000">3 000 ₽</button>
+              </div>
+              <div class="total-box" aria-live="polite">
+                <div class="total-row"><span>Сумма пополнения</span><strong id="baseTotal">1 000 ₽</strong></div>
+                <div class="total-row"><span>Комиссия (5%)</span><strong id="feeTotal">50 ₽</strong></div>
+                <div class="total-row final"><span>К оплате</span><strong id="grandTotal">1 050 ₽</strong></div>
+              </div>
+              <button class="btn btn-primary full" type="submit">Сформировать заявку ↗</button>
+              <div id="formMessage" class="toast" role="status"></div>
+              <p class="notice">Заявка отправляется в Telegram для дальнейшей обработки. Оплата на сайте пока не подключена.</p>
+            </form>
+          </div>
+          <aside class="card" id="how">
+            <h3>Как это работает</h3>
+            <p class="subtext">На старте заявки обрабатываются вручную.</p>
+            <div class="steps">
+              <div class="step"><div class="step-num">1</div><div><strong>Укажи логин и сумму</strong><span>Проверь, что логин написан без ошибок.</span></div></div>
+              <div class="step"><div class="step-num">2</div><div><strong>Отправь заявку</strong><span>Сайт посчитает итоговую сумму с комиссией 5%.</span></div></div>
+              <div class="step"><div class="step-num">3</div><div><strong>Уточни способ оплаты</strong><span>Получишь инструкции через Telegram после настройки контакта.</span></div></div>
+              <div class="step"><div class="step-num">4</div><div><strong>Дождись пополнения</strong><span>Заказ выполняется после проверки поступления оплаты.</span></div></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
 
-  const amountInput = document.getElementById('amount');
-  const baseTotal = document.getElementById('baseTotal');
-  const feeTotal = document.getElementById('feeTotal');
-  const grandTotal = document.getElementById('grandTotal');
-  const formMessage = document.getElementById('formMessage');
+    <section>
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">Почему PIXEL PAY</div><h2>Просто. Понятно. Без лишнего.</h2></div>
+        <div class="features">
+          <article class="feature"><div class="feature-icon">⚡</div><h3>Быстрое оформление</h3><p>Укажи данные один раз и отправь заявку без лишних шагов.</p></article>
+          <article class="feature"><div class="feature-icon">◈</div><h3>Понятная комиссия</h3><p>Комиссия 5% отображается до отправки заявки.</p></article>
+          <article class="feature"><div class="feature-icon">♧</div><h3>Поддержка</h3><p>Добавь ссылку на свой Telegram, чтобы клиенты могли связаться с тобой.</p></article>
+        </div>
+      </div>
+    </section>
 
-  const rub = value =>
-    new Intl.NumberFormat('ru-RU', {
-      maximumFractionDigits: 2
-    }).format(value) + ' ₽';
+    <section class="reviews-section" id="reviews">
+      <div class="container">
+        <div class="reviews-heading">
+          <span class="reviews-tag">PIXEL PAY COMMUNITY</span>
+          <h2>Отзывы пользователей</h2>
+          <p>Твоё мнение помогает нам становиться лучше.</p>
+        </div>
 
-  // Расчёт стоимости
-  function updateTotal() {
-    const amount = Math.max(0, Number(amountInput.value) || 0);
-    const fee = amount * COMMISSION_PERCENT / 100;
+        <div class="reviews-layout">
+          <div class="review-form-card">
+            <h3>Оставить отзыв</h3>
+            <p class="review-card-subtitle">Поделись впечатлением о работе PIXEL PAY.</p>
 
-    baseTotal.textContent = rub(amount);
-    feeTotal.textContent = rub(fee);
-    grandTotal.textContent = rub(amount + fee);
-  }
+            <form class="review-form" id="reviewForm">
+              <label for="reviewName">Твоё имя</label>
+              <input id="reviewName" name="name" type="text" minlength="2" maxlength="30"
+                placeholder="Например, Алексей" autocomplete="name" required>
 
-  amountInput.addEventListener('input', updateTotal);
+              <label for="reviewRating">Оценка</label>
+              <select id="reviewRating" name="rating" required>
+                <option value="5">★★★★★ — Отлично</option>
+                <option value="4">★★★★☆ — Хорошо</option>
+                <option value="3">★★★☆☆ — Нормально</option>
+                <option value="2">★★☆☆☆ — Плохо</option>
+                <option value="1">★☆☆☆☆ — Очень плохо</option>
+              </select>
 
-  // Кнопки быстрой суммы
-  document.querySelectorAll('[data-amount]').forEach(button => {
-    button.addEventListener('click', () => {
-      amountInput.value = button.dataset.amount;
-      updateTotal();
+              <label for="reviewText">Твой отзыв</label>
+              <textarea id="reviewText" name="text" minlength="5" maxlength="500"
+                placeholder="Расскажи о своём опыте..." required></textarea>
+
+              <button class="review-submit" id="reviewSubmit" type="submit">
+                Отправить отзыв ↗
+              </button>
+              <div class="review-message" id="reviewMessage" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+
+          <div class="review-list-card">
+            <h3>Что говорят пользователи</h3>
+            <p class="review-card-subtitle">Здесь отображаются отзывы, прошедшие проверку.</p>
+            <div class="review-counter" id="reviewsCounter">Загружаем отзывы...</div>
+            <div class="review-list" id="reviewsList">
+              <div class="reviews-empty">Загружаем отзывы...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">FAQ</div><h2>Частые вопросы</h2></div>
+        <div class="faq">
+          <details><summary>Что указывать — имя профиля или логин?</summary><p>Укажи логин Steam. Не запрашивай и не сообщай никому пароль или код Steam Guard.</p></details>
+          <details><summary>Когда выполняется заказ?</summary><p>После подтверждения поступления оплаты и проверки данных заказа.</p></details>
+          <details><summary>Как рассчитывается комиссия?</summary><p>К сумме пополнения добавляется 5%. Например, 1 000 ₽ + 50 ₽ = 1 050 ₽.</p></details>
+          <details><summary>Можно ли оплатить прямо на сайте?</summary><p>Пока нет: онлайн-оплату нужно отдельно подключить через подходящего платёжного провайдера.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <a class="brand" href="#"><span class="brand-mark">P</span><span>PIXEL <span style="color:var(--accent)">PAY</span></span></a>
+      <span>Неофициальный сервис. Не связан с Valve или Steam.</span>
+      <span>© <span id="year"></span> PIXEL PAY</span>
+    </div>
+  </footer>
+
+  <script>
+    // Быстрые настройки: поменяй 5 на нужный процент комиссии.
+    const COMMISSION_PERCENT = 5;
+
+    const amountInput = document.getElementById('amount');
+    const baseTotal = document.getElementById('baseTotal');
+    const feeTotal = document.getElementById('feeTotal');
+    const grandTotal = document.getElementById('grandTotal');
+    const formMessage = document.getElementById('formMessage');
+    const rub = value => new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 2 }).format(value) + ' ₽';
+
+    function updateTotal() {
+      const amount = Math.max(0, Number(amountInput.value) || 0);
+      const fee = amount * COMMISSION_PERCENT / 100;
+      baseTotal.textContent = rub(amount);
+      feeTotal.textContent = rub(fee);
+      grandTotal.textContent = rub(amount + fee);
+    }
+
+    amountInput.addEventListener('input', updateTotal);
+
+    document.querySelectorAll('[data-amount]').forEach(button => {
+      button.addEventListener('click', () => {
+        amountInput.value = button.dataset.amount;
+        updateTotal();
+      });
     });
-  });
 
-  // Формирование заказа
-  document.getElementById('orderForm').addEventListener('submit', async event => {
-    event.preventDefault();
+    document.getElementById('orderForm').addEventListener('submit', async event => {
+      event.preventDefault();
 
-    const login = document.getElementById('steamLogin').value.trim();
-    const amount = Number(amountInput.value);
+      const login = document.getElementById('steamLogin').value.trim();
+      const amount = Number(amountInput.value);
 
-    if (!login || login.length > 64) {
-      showMessage('Проверь логин Steam.');
-      return;
-    }
+      if (!/^[a-zA-Z0-9_-]{2,64}$/.test(login) ||
+          !Number.isFinite(amount) || amount < 100 || amount > 100000) {
+        formMessage.style.display = 'block';
+        formMessage.textContent = 'Проверь логин Steam и сумму (от 100 до 100 000 ₽).';
+        return;
+      }
 
-    if (
-      !Number.isFinite(amount) ||
-      amount < 100 ||
-      amount > 100000 ||
-      amount % 50 !== 0
-    ) {
-      showMessage('Сумма должна быть от 100 до 100 000 ₽ и кратна 50.');
-      return;
-    }
+      const button = event.currentTarget.querySelector('button[type="submit"]');
+      button.disabled = true;
+      button.textContent = 'Отправляем заявку...';
+      formMessage.style.display = 'block';
+      formMessage.textContent = 'Отправляем заявку. Подожди немного...';
 
-    const fee = amount * COMMISSION_PERCENT / 100;
-    const total = amount + fee;
-
-    const orderId = 'PP-' + Date.now();
-
-    const orderText =
-`PIXEL PAY — ЗАКАЗ
-
-Номер заказа: ${orderId}
-Логин Steam: ${login}
-
-Сумма пополнения: ${rub(amount)}
-Комиссия 5%: ${rub(fee)}
-Итого к оплате: ${rub(total)}
-
-Статус: ожидает обработки оператором.`;
-
-    formMessage.replaceChildren();
-    formMessage.style.display = 'block';
-
-    const message = document.createElement('p');
-    message.textContent = orderText;
-    message.style.whiteSpace = 'pre-line';
-    formMessage.appendChild(message);
-
-    const copyButton = document.createElement('button');
-    copyButton.type = 'button';
-    copyButton.className = 'btn btn-primary full';
-    copyButton.style.marginTop = '12px';
-    copyButton.textContent = 'Скопировать заказ';
-
-    copyButton.addEventListener('click', async () => {
       try {
-        await navigator.clipboard.writeText(orderText);
-        copyButton.textContent = 'Скопировано!';
-      } catch {
-        copyButton.textContent = 'Не удалось скопировать';
+        const response = await fetch(
+          'https://pixel-pay-orders.workin332.workers.dev/notify',
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ steamLogin: login, amount })
+          }
+        );
+
+        const responseText = await response.text();
+        let result = {};
+
+        try {
+          result = JSON.parse(responseText);
+        } catch {
+          throw new Error('Сервер вернул некорректный ответ');
+        }
+
+        if (!response.ok || !result.success) {
+          throw new Error(result.error || 'Не удалось отправить заявку');
+        }
+
+        formMessage.textContent =
+          `Заявка ${result.orderId} отправлена! Ожидай подтверждения в Telegram.`;
+
+        event.currentTarget.reset();
+        amountInput.value = 1000;
+        updateTotal();
+
+      } catch (error) {
+        formMessage.textContent =
+          'Не удалось отправить заявку. Попробуй позже или свяжись с поддержкой.';
+        console.error(error);
+      } finally {
+        button.disabled = false;
+        button.textContent = 'Сформировать заявку ↗';
       }
     });
 
-    formMessage.appendChild(copyButton);
-  });
+    document.getElementById('year').textContent = new Date().getFullYear();
+    updateTotal();
 
-  function showMessage(message) {
-    formMessage.replaceChildren();
-    formMessage.style.display = 'block';
-    formMessage.textContent = message;
-  }
+    // PIXEL PAY — отзывы через Cloudflare Worker
+    const REVIEWS_API = 'https://pixel-pay-orders.workin332.workers.dev/reviews';
 
-  // Текущий год
-  document.getElementById('year').textContent =
-    new Date().getFullYear();
+    const reviewForm = document.getElementById('reviewForm');
+    const reviewsList = document.getElementById('reviewsList');
+    const reviewsCounter = document.getElementById('reviewsCounter');
+    const reviewMessage = document.getElementById('reviewMessage');
+    const reviewSubmit = document.getElementById('reviewSubmit');
 
-  updateTotal();
-</script>
+    function showReviewMessage(message) {
+      reviewMessage.textContent = message;
+      reviewMessage.style.display = 'block';
+    }
 
+    function renderReviews(reviews) {
+      reviewsList.replaceChildren();
+      reviewsCounter.textContent = `Опубликовано отзывов: ${reviews.length}`;
+
+      if (!reviews.length) {
+        const empty = document.createElement('div');
+        empty.className = 'reviews-empty';
+        empty.textContent = 'Пока нет опубликованных отзывов. Будь первым!';
+        reviewsList.appendChild(empty);
+        return;
+      }
+
+      reviews.forEach(review => {
+        const card = document.createElement('article');
+        card.className = 'review-item';
+
+        const top = document.createElement('div');
+        top.className = 'review-item-top';
+
+        const name = document.createElement('span');
+        name.className = 'review-item-name';
+        name.textContent = review.name;
+
+        const stars = document.createElement('span');
+        stars.className = 'review-item-stars';
+        const rating = Math.max(1, Math.min(5, Number(review.rating) || 1));
+        stars.textContent = '★'.repeat(rating) + '☆'.repeat(5 - rating);
+
+        const text = document.createElement('p');
+        text.className = 'review-item-text';
+        text.textContent = review.text;
+
+        top.append(name, stars);
+        card.append(top, text);
+        reviewsList.appendChild(card);
+      });
+    }
+
+    async function loadReviews() {
+      try {
+        const response = await fetch(REVIEWS_API);
+        if (!response.ok) throw new Error('Не удалось загрузить отзывы');
+
+        const data = await response.json();
+        if (!data.success || !Array.isArray(data.reviews)) {
+          throw new Error('Некорректный ответ сервера');
+        }
+
+        renderReviews(data.reviews);
+      } catch (error) {
+        console.error('Reviews load error:', error);
+        reviewsCounter.textContent = 'Отзывы временно недоступны';
+        reviewsList.replaceChildren();
+
+        const empty = document.createElement('div');
+        empty.className = 'reviews-empty';
+        empty.textContent = 'Не удалось загрузить отзывы. Попробуй позже.';
+        reviewsList.appendChild(empty);
+      }
+    }
+
+    reviewForm.addEventListener('submit', async event => {
+      event.preventDefault();
+
+      const name = document.getElementById('reviewName').value.trim();
+      const rating = Number(document.getElementById('reviewRating').value);
+      const text = document.getElementById('reviewText').value.trim();
+
+      if (name.length < 2 || name.length > 30 || text.length < 5 || text.length > 500) {
+        showReviewMessage('Проверь имя и текст отзыва.');
+        return;
+      }
+
+      reviewSubmit.disabled = true;
+      reviewSubmit.textContent = 'Отправляем...';
+
+      try {
+        const response = await fetch(REVIEWS_API, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, rating, text })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+          throw new Error(data.error || 'Ошибка отправки');
+        }
+
+        reviewForm.reset();
+        showReviewMessage('Спасибо! Отзыв отправлен на проверку перед публикацией.');
+      } catch (error) {
+        console.error('Review submit error:', error);
+        showReviewMessage('Не удалось отправить отзыв. Попробуй немного позже.');
+      } finally {
+        reviewSubmit.disabled = false;
+        reviewSubmit.textContent = 'Отправить отзыв ↗';
+      }
+    });
+
+    loadReviews();
+  </script>
 </body>
 </html>

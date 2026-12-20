@@ -1,0 +1,23 @@
+/* Использует переменные темы, если они есть; иначе — тёмные значения по умолчанию. */
+.pp-status{margin-top:20px;padding:18px 20px;border-radius:16px;
+  background:var(--card,rgba(255,255,255,.04));border:1px solid var(--border,rgba(255,255,255,.12));
+  color:var(--text,#e8ecf7)}
+.pp-status[hidden],.pp-error[hidden],.pp-status__pay[hidden],.pp-status__new[hidden]{display:none}
+.pp-status__badge{display:inline-block;padding:4px 12px;border-radius:999px;font-weight:600;font-size:.9rem;
+  background:rgba(120,140,255,.18)}
+.pp-status[data-status="paid"] .pp-status__badge,
+.pp-status[data-status="completed"] .pp-status__badge{background:rgba(60,200,120,.2)}
+.pp-status[data-status="failed"] .pp-status__badge,
+.pp-status[data-status="expired"] .pp-status__badge{background:rgba(240,80,80,.2)}
+.pp-status__info[hidden]{display:none}
+.pp-status__info{margin-top:10px;line-height:1.5}
+.pp-status__qr{display:block;width:220px;max-width:100%;height:auto;margin:12px 0;padding:10px;background:#fff;border-radius:12px}
+.pp-status__copy{margin:6px 8px 0 0;padding:8px 14px;border-radius:10px;cursor:pointer;font:inherit;
+  color:inherit;background:transparent;border:1px solid var(--border,rgba(255,255,255,.25))}
+.pp-status__text{margin:10px 0 6px;line-height:1.5}
+.pp-status__meta{opacity:.7;font-size:.85rem;word-break:break-word}
+.pp-status__pay,.pp-status__new{display:inline-block;margin-top:14px;padding:12px 20px;border-radius:12px;
+  border:0;cursor:pointer;font:inherit;font-weight:600;text-decoration:none;color:#fff;
+  background:var(--accent,#5b6cff)}
+.pp-status__new{background:transparent;border:1px solid var(--border,rgba(255,255,255,.25))}
+.pp-error{margin-top:12px;padding:10px 14px;border-radius:10px;background:rgba(240,80,80,.15);color:#ffb4b4}

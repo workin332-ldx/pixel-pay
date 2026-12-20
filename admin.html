@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>PIXEL PAY — оператор</title>
+<style>
+  :root{color-scheme:dark light;--bg:#070b16;--card:#111830;--fg:#e8ecf7;--bd:#2a3556;--ac:#5b6cff}
+  @media (prefers-color-scheme:light){:root{--bg:#f4f6fb;--card:#fff;--fg:#14182b;--bd:#d6dbea}}
+  body{margin:0;padding:16px;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,sans-serif;max-width:720px;margin-inline:auto}
+  input,select,button{font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--fg)}
+  button{cursor:pointer;background:var(--ac);color:#fff;border:0}
+  button.alt{background:transparent;color:var(--fg);border:1px solid var(--bd)}
+  .row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .row>*{flex:1 1 140px}
+  .card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:10px}
+  .card b{font-size:1.05rem}.muted{opacity:.7;font-size:.88rem}
+  .err{color:#ff8a8a;min-height:1.2em}
+</style>
+</head>
+<body>
+<h1>Панель оператора</h1>
+<div class="row">
+  <input id="token" type="password" placeholder="Токен оператора" autocomplete="off">
+  <select id="status">
+    <option value="pending_payment">Ждут оплаты</option>
+    <option value="paid">Оплачены</option>
+    <option value="fulfilling">В работе</option>
+    <option value="completed">Выполнены</option>
+    <option value="failed">Ошибки</option>
+    <option value="expired">Истекли</option>
+  </select>
+  <button id="load" type="button">Обновить</button>
+</div>
+<div class="err" id="err" role="alert"></div>
+<div id="list"></div>
+<script>
+  // Укажите адрес вашего Worker:
+  const API = 'https://pixel-pay-api.REPLACE.workers.dev';
+  const $ = id => document.getElementById(id);
+  const fmt = k => (k / 100).toFixed(2) + ' ₽';
+  const when = ts => ts ? new Date(ts * 1000).toLocaleString('ru-RU') : '—';
+
+  async function call(path, method, body) {
+    const res = await fetch(API + path, {
+      method,
+      headers: { Authorization: 'Bearer ' + $('token').value.trim(), 'Content-Type': 'application/json' },
+      body: body ? JSON.stringify(body) : undefined,
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error === 'amount_mismatch'
+      ? 'Сумма не совпала. Ожидается ' + data.expected + ' ₽' : (data.error || 'HTTP ' + res.status));
+    return data;
+  }
+  async function act(id, action, body) {
+    $('err').textContent = '';
+    try { await call(`/admin/orders/${id}/${action}`, 'POST', body); await load(); }
+    catch (e) { $('err').textContent = 'Ошибка: ' + e.message; }
+  }
+  function btn(label, fn, alt) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = label; if (alt) b.className = 'alt';
+    b.addEventListener('click', fn); return b;
+  }
+  async function load() {
+    $('err').textContent = '';
+    const list = $('list'); list.replaceChildren();
+    try {
+      const { orders } = await call('/admin/orders?status=' + $('status').value, 'GET');
+      if (!orders.length) { list.textContent = 'Заказов нет.'; return; }
+      for (const o of orders) {
+        const c = document.createElement('div'); c.className = 'card';
+        const h = document.createElement('b'); h.textContent = 'PP-' + o.id.slice(0, 8) + ' · ' + fmt(o.total_kopecks);
+        const m = document.createElement('div'); m.className = 'muted';
+        m.textContent = `Steam: ${o.steam_login} · пополнить на ${fmt(o.amount_kopecks)} · создан ${when(o.created_at)}`;
+        const row = document.createElement('div'); row.className = 'row'; row.style.marginTop = '10px';
+        if (o.status === 'pending_payment' || o.status === 'expired') row.append(btn('Подтвердить оплату', () => {
+          const v = prompt('Сумма, которую вы ВИДИТЕ в банке (ожидается ' + (o.total_kopecks / 100).toFixed(2) + '):');
+          if (v !== null) act(o.id, 'confirm-payment', { received: Number(v.replace(',', '.')) });
+        }));
+        if (o.status === 'paid') row.append(btn('Взять в работу', () => act(o.id, 'claim')));
+        if (o.status === 'fulfilling') {
+          row.append(btn('Выполнено', () => { if (confirm('Пополнение выполнено? Действие необратимо.')) act(o.id, 'complete'); }));
+          row.append(btn('Ошибка', () => { if (confirm('Пометить заказ как ошибочный?')) act(o.id, 'fail'); }, true));
+        }
+        c.append(h, m, row); list.append(c);
+      }
+    } catch (e) { $('err').textContent = 'Ошибка: ' + e.message; }
+  }
+  $('load').addEventListener('click', load);
+  $('status').addEventListener('change', load);
+</script>
+</body>
+</html>
